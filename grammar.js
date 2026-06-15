@@ -14,9 +14,14 @@ module.exports = grammar(CPP, {
   rules: {
     _top_level_item: (_, original) => original,
 
-    function_definition: ($, original) => seq(
+    function_definition: $ => seq(
       repeat($.hlsl_attribute),
-      original
+      optional($.ms_call_modifier),
+      $._declaration_specifiers,
+      optional($.ms_call_modifier),
+      field('declarator', $._declarator),
+      repeat($.preproc_call),
+      field('body', choice($.compound_statement, $.try_statement))
     ),
     function_declarator: ($, original) => seq(
       original,
