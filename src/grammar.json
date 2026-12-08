@@ -5125,69 +5125,78 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "struct_specifier"
+          "name": "interface_specifier"
         },
         {
-          "type": "SYMBOL",
-          "name": "union_specifier"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "enum_specifier"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "class_specifier"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "sized_type_specifier"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "primitive_type"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "template_type"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "dependent_type"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "splice_type_specifier"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "placeholder_type_specifier"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "decltype"
-        },
-        {
-          "type": "PREC_RIGHT",
-          "value": 0,
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "qualified_type_identifier"
-                },
-                "named": true,
-                "value": "qualified_identifier"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_type_identifier"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "struct_specifier"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "union_specifier"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "enum_specifier"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "class_specifier"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "sized_type_specifier"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "primitive_type"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "template_type"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "dependent_type"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "splice_type_specifier"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "placeholder_type_specifier"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "decltype"
+            },
+            {
+              "type": "PREC_RIGHT",
+              "value": 0,
+              "content": {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "qualified_type_identifier"
+                    },
+                    "named": true,
+                    "value": "qualified_identifier"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "_type_identifier"
+                  }
+                ]
               }
-            ]
-          }
+            }
+          ]
         }
       ]
     },
@@ -18429,6 +18438,47 @@
           "value": "nointerpolation"
         }
       ]
+    },
+    "interface_specifier": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "interface"
+          },
+          {
+            "type": "FIELD",
+            "name": "name",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_class_name"
+            }
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "base_class_clause"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "FIELD",
+            "name": "body",
+            "content": {
+              "type": "SYMBOL",
+              "name": "field_declaration_list"
+            }
+          }
+        ]
+      }
     },
     "cbuffer_specifier": {
       "type": "PREC_RIGHT",

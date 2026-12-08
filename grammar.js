@@ -89,6 +89,16 @@ module.exports = grammar(CPP, {
       'nointerpolation',
     ),
 
+    type_specifier: ($, original) => choice($.interface_specifier, original),
+
+    // An HLSL interface: method declarations a struct implements (struct S : IFace). No bodies, no fields.
+    interface_specifier: $ => prec.right(seq(
+      'interface',
+      field('name', $._class_name),
+      optional($.base_class_clause),
+      field('body', $.field_declaration_list)
+    )),
+
     cbuffer_specifier: $ => prec.right(seq(
       'cbuffer',
       optional($.attribute_declaration),

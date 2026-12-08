@@ -452,6 +452,10 @@
         "named": true
       },
       {
+        "type": "interface_specifier",
+        "named": true
+      },
+      {
         "type": "placeholder_type_specifier",
         "named": true
       },
@@ -4291,6 +4295,54 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "interface_specifier",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "field_declaration_list",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "qualified_identifier",
+            "named": true
+          },
+          {
+            "type": "splice_type_specifier",
+            "named": true
+          },
+          {
+            "type": "template_type",
+            "named": true
+          },
+          {
+            "type": "type_identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "base_class_clause",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -8781,6 +8833,10 @@
   },
   {
     "type": "inout",
+    "named": false
+  },
+  {
+    "type": "interface",
     "named": false
   },
   {
